@@ -5,6 +5,9 @@ from logger import log_state
 from player import Player
 from asteroid import Asteroid
 from asteroidfield import AsteroidField
+from logger import log_event
+import sys
+
 
 def main():
     print(f"Starting Asteroids with pygame version: {pygame.version.ver}")
@@ -38,7 +41,13 @@ def main():
         pygame.display.flip()
         #player.update(dt)
         updatable.update(dt)
+        for object in asteroids:
+            if player.collides_with(object):
+                log_event("player_hit")
+                print(f"Game over!")
+                sys.exit()
         dt = clock.tick(60) / 1000
+        
        
     
     
