@@ -51,6 +51,13 @@ def main():
                 print(f"Game over!")
                 sys.exit()
         dt = clock.tick(60) / 1000
+        for asteroid in asteroids:
+            for shot in shots:
+                if shot.collides_with(asteroid):
+                    log_event("asteroid_shot")
+                    shot.kill()
+                    asteroid.kill()
+
         
        
     
